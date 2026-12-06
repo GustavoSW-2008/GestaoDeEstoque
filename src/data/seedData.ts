@@ -1,0 +1,95 @@
+import type { AppState } from '../types/inventory';
+
+export function createSeedData(): AppState {
+  return {
+    fixedCosts: 2500,
+    materials: [
+      {
+        id: 'farinha',
+        name: 'Farinha de Trigo',
+        baseUnit: 'kg',
+        packageQuantity: 5,
+        packageUnit: 'kg',
+        packagePrice: 30,
+        lossRate: 0.02,
+        currentStock: 25,
+        minStock: 5,
+      },
+      {
+        id: 'acucar',
+        name: 'Açúcar Refinado',
+        baseUnit: 'kg',
+        packageQuantity: 5,
+        packageUnit: 'kg',
+        packagePrice: 25,
+        lossRate: 0,
+        currentStock: 15,
+        minStock: 3,
+      },
+      {
+        id: 'manteiga',
+        name: 'Manteiga',
+        baseUnit: 'kg',
+        packageQuantity: 1,
+        packageUnit: 'kg',
+        packagePrice: 40,
+        lossRate: 0.05,
+        currentStock: 10,
+        minStock: 2,
+      },
+      {
+        id: 'ovos',
+        name: 'Ovos',
+        baseUnit: 'un',
+        packageQuantity: 30,
+        packageUnit: 'un',
+        packagePrice: 24,
+        lossRate: 0.03,
+        currentStock: 150,
+        minStock: 30,
+      },
+    ],
+    products: [
+      {
+        id: 'bolo',
+        name: 'Bolo',
+        marginPercent: 150,
+        manualPrice: null,
+        useManualPrice: false,
+        recipe: [
+          { materialId: 'farinha', quantity: 0.4, unit: 'kg' },
+          { materialId: 'acucar', quantity: 0.25, unit: 'kg' },
+          { materialId: 'manteiga', quantity: 0.15, unit: 'kg' },
+          { materialId: 'ovos', quantity: 3, unit: 'un' },
+        ],
+      },
+      {
+        id: 'torta',
+        name: 'Torta',
+        marginPercent: 160,
+        manualPrice: null,
+        useManualPrice: false,
+        recipe: [
+          { materialId: 'farinha', quantity: 0.3, unit: 'kg' },
+          { materialId: 'acucar', quantity: 0.2, unit: 'kg' },
+          { materialId: 'manteiga', quantity: 0.2, unit: 'kg' },
+          { materialId: 'ovos', quantity: 2, unit: 'un' },
+        ],
+      },
+      {
+        id: 'biscoito',
+        name: 'Biscoito',
+        marginPercent: 180,
+        manualPrice: null,
+        useManualPrice: false,
+        recipe: [
+          { materialId: 'farinha', quantity: 0.15, unit: 'kg' },
+          { materialId: 'acucar', quantity: 0.1, unit: 'kg' },
+          { materialId: 'manteiga', quantity: 0.08, unit: 'kg' },
+          { materialId: 'ovos', quantity: 1, unit: 'un' },
+        ],
+      },
+    ],
+    movements: [],
+  };
+}
